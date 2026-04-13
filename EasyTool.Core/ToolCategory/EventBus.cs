@@ -98,7 +98,7 @@ namespace EasyTool.ToolCategory
             {
                 if (_handlers.TryGetValue(typeof(T), out var handlers))
                 {
-                    var index = handlers.FindIndex(h => h.handler == handler);
+                    var index = handlers.FindIndex(h => h.handler.Equals(handler));
                     if (index >= 0)
                     {
                         handlers.RemoveAt(index);

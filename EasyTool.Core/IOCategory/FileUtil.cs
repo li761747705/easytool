@@ -456,19 +456,7 @@ namespace EasyTool.IOCategory
 
         /// <summary>
         /// 修改文件或目录的文件名，不变更路径，只是简单修改文件名
-        /// 
-        /// 说明：
-        ///     1、isRetainExt为true时，保留原扩展名。如 FileUtil.Rename(file, "aaa", true, false) xx/xx.png =》xx/aaa.png
-        ///     2、isRetainExt为false时，不保留原扩展名，需要在newName中说明扩展名。如 FileUtil.Rename(file, "aaa.jpg", false, false) xx/xx.png =》xx/aaa.jpg
-        /// </summary>
-        /// <param name="file">被修改的文件</param>
-        /// <param name="newName">新的文件名</param>
-        /// <param name="isRetainExt">是否保留原文件的扩展名，如果保留，则newName不需要加扩展名</param>
-        /// <param name="isOverride">是否覆盖目标文件</param>
-        /// <returns>目标文件</returns>
-        /// <summary>
-        /// 修改文件或目录的文件名，不变更路径，只是简单修改文件名
-        /// 
+        ///
         /// 说明：
         ///     1、isRetainExt为true时，保留原扩展名。如 FileUtil.Rename(file, "aaa", true, false) xx/xx.png =》xx/aaa.png
         ///     2、isRetainExt为false时，不保留原扩展名，需要在newName中说明扩展名。如 FileUtil.Rename(file, "aaa.jpg", false, false) xx/xx.png =》xx/aaa.jpg

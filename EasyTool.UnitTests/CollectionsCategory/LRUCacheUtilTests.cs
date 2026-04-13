@@ -504,7 +504,7 @@ namespace EasyTool.UnitTests.CollectionsCategory
         #region 线程安全测试
 
         [Fact]
-        public void ConcurrentPut_ThreadSafe()
+        public async Task ConcurrentPut_ThreadSafe()
         {
             var cache = new LRUCache<int, int>(1000);
             int itemCount = 100;
@@ -523,12 +523,12 @@ namespace EasyTool.UnitTests.CollectionsCategory
                 tasks.Add(task);
             }
 
-            Task.WaitAll(tasks.ToArray());
+            await Task.WhenAll(tasks);
             Assert.Equal(1000, cache.Count);
         }
 
         [Fact]
-        public void ConcurrentGet_ThreadSafe()
+        public async Task ConcurrentGet_ThreadSafe()
         {
             var cache = new LRUCache<int, int>(1000);
 
@@ -557,12 +557,12 @@ namespace EasyTool.UnitTests.CollectionsCategory
                 tasks.Add(task);
             }
 
-            Task.WaitAll(tasks.ToArray());
+            await Task.WhenAll(tasks);
             Assert.Equal(1000, successCount);
         }
 
         [Fact]
-        public void ConcurrentPutAndGet_ThreadSafe()
+        public async Task ConcurrentPutAndGet_ThreadSafe()
         {
             var cache = new LRUCache<int, int>(1000);
             var tasks = new List<Task>();
@@ -593,7 +593,7 @@ namespace EasyTool.UnitTests.CollectionsCategory
                 tasks.Add(task);
             }
 
-            Task.WaitAll(tasks.ToArray());
+            await Task.WhenAll(tasks);
             // 缓存应该有数据，具体数量取决于LRU淘汰
             Assert.True(cache.Count > 0);
         }

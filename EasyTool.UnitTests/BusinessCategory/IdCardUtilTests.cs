@@ -44,7 +44,7 @@ namespace EasyTool.UnitTests.BusinessCategory
         [InlineData("12345")]
         [InlineData("12345678901234567")] // 17位
         [InlineData("12345678901234567890")] // 20位
-        public void IsValid18_InvalidLength_ReturnsFalse(string idCard)
+        public void IsValid18_InvalidLength_ReturnsFalse(string? idCard)
         {
             Assert.False(IdCardUtil.IsValid18(idCard));
         }
@@ -116,7 +116,7 @@ namespace EasyTool.UnitTests.BusinessCategory
         [InlineData("12345")]
         [InlineData("123456789012345")] // 14位
         [InlineData("1234567890123456")] // 16位
-        public void IsValid15_InvalidLength_ReturnsFalse(string idCard)
+        public void IsValid15_InvalidLength_ReturnsFalse(string? idCard)
         {
             Assert.False(IdCardUtil.IsValid15(idCard));
         }
@@ -151,7 +151,7 @@ namespace EasyTool.UnitTests.BusinessCategory
         [InlineData("")]
         [InlineData("   ")]
         [InlineData("12345678901234567")] // 17位
-        public void IsValid_InvalidIdCard_ReturnsFalse(string idCard)
+        public void IsValid_InvalidIdCard_ReturnsFalse(string? idCard)
         {
             Assert.False(IdCardUtil.IsValid(idCard));
         }
@@ -461,15 +461,12 @@ namespace EasyTool.UnitTests.BusinessCategory
         [InlineData(1, 19, "摩羯座")]
         public void GetZodiac_CorrectZodiacForDate(int month, int day, string expectedZodiac)
         {
-            // 构造身份证号
-            string idCard = $"110101{year:0000}{month:00}{day:00}11234";
-            // 需要计算正确的校验码
-            // 这里我们直接测试日期逻辑
-            string zodiac = IdCardUtil.GetZodiac($"110101{2000:0000}{month:00}{day:00}11234");
-            // 注意：由于校验码问题，这个测试可能需要调整
+            // 使用生成器创建有效身份证
+            DateTime birthday = new DateTime(2000, month, day);
+            string idCard = IdCardUtil.GenerateRandom(birthday: birthday);
+            string zodiac = IdCardUtil.GetZodiac(idCard);
+            Assert.Equal(expectedZodiac, zodiac);
         }
-
-        private const int year = 2000; // 用于测试的年份
 
         #endregion
     }

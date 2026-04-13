@@ -316,7 +316,13 @@ namespace EasyTool.CodeCategory
                 return false;
 
             var alg = header["alg"].ToString();
-            var algorithm = Enum.Parse<JwtAlgorithm>(alg);
+
+            // 算法白名单验证，防止算法混淆攻击
+            if (!IsValidAlgorithm(alg))
+                return false;
+
+            if (!Enum.TryParse<JwtAlgorithm>(alg, out var algorithm))
+                return false;
 
             string expectedSignature = CreateSignature($"{parts[0]}.{parts[1]}", secret, algorithm);
             return expectedSignature == parts[2];
@@ -403,7 +409,13 @@ namespace EasyTool.CodeCategory
 
             // 生成新 Token
             var alg = result.Header["alg"].ToString();
-            var algorithm = Enum.Parse<JwtAlgorithm>(alg);
+
+            // 算法白名单验证
+            if (!IsValidAlgorithm(alg))
+                return null;
+
+            if (!Enum.TryParse<JwtAlgorithm>(alg, out var algorithm))
+                return null;
 
             return Encode(newPayload, secret, expiration, algorithm);
         }
@@ -440,6 +452,30 @@ namespace EasyTool.CodeCategory
                 .TrimEnd('=')
                 .Replace('+', '-')
                 .Replace('/', '_');
+        }
+
+        /// <summary>
+        /// 验证算法是否在白名单中
+        /// </summary>
+        private static bool IsValidAlgorithm(string algorithm)
+        {
+            // 仅允许已知的、安全的算法
+            return algorithm switch
+            {
+                "HS256" => true,
+                "HS384" => true,
+                "HS512" => true,
+                "RS256" => true,
+                "RS384" => true,
+                "RS512" => true,
+                "ES256" => true,
+                "ES384" => true,
+                "ES512" => true,
+                "PS256" => true,
+                "PS384" => true,
+                "PS512" => true,
+                _ => false  // 拒绝 "none" 或其他未知算法
+            };
         }
 
         private static string Base64UrlDecode(string input)

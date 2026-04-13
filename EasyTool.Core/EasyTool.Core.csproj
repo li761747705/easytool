@@ -2,8 +2,6 @@
 
 	<PropertyGroup>
 		<TargetFramework>netstandard2.1</TargetFramework>
-		<LangVersion>latest</LangVersion>
-		<EnableUnsafeBinaryFormatterSerialization>true</EnableUnsafeBinaryFormatterSerialization>
 		<NoWarn>$(NoWarn);</NoWarn>
 		<RootNamespace>$(MSBuildProjectName.Replace(" ", "_").Replace(".Core", ""))</RootNamespace>
 		<Nullable>annotations</Nullable>
@@ -14,27 +12,7 @@
 			EasyTool 核心包 - 300+ 工具类，包含编码加密(70+)、集合数据结构(45+)、文本处理(30+)、业务验证(40+)、日期时间、网络工具(20+)、IO操作(35+)、数学计算等。零外部依赖，基于 netstandard2.1
 		</Description>
 		<PackageTags>Tool Utility Encryption Encoding Collections Text Validation DateTime Network IO Math Chinese Hutool</PackageTags>
-		<RepositoryUrl>https://github.com/li761747705/easytool</RepositoryUrl>
-		<PackageProjectUrl>https://github.com/li761747705/easytool</PackageProjectUrl>
-		<PackageReadmeFile>README.md</PackageReadmeFile>
-		<PackageLicenseFile>LICENSE</PackageLicenseFile>
-		<PackageIcon>logo.png</PackageIcon>
 	</PropertyGroup>
-
-	<ItemGroup>
-		<None Include="..\LICENSE">
-			<Pack>True</Pack>
-			<PackagePath>\</PackagePath>
-		</None>
-		<None Include="..\README.md">
-			<Pack>True</Pack>
-			<PackagePath>\</PackagePath>
-		</None>
-		<None Include="..\logo.png">
-			<Pack>True</Pack>
-			<PackagePath>\</PackagePath>
-		</None>
-	</ItemGroup>
 
 	<ItemGroup>
 		<PackageReference Include="System.ComponentModel.Annotations" />

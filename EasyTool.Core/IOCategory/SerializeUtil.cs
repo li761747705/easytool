@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Text;
+using System.Text.Json;
 
 namespace EasyTool.IOCategory
 {
@@ -16,10 +17,8 @@ namespace EasyTool.IOCategory
         /// </summary>
         public static byte[] Serialize<T>(T obj)
         {
-            using var stream = new MemoryStream();
-            var formatter = new System.Runtime.Serialization.Formatters.Binary.BinaryFormatter();
-            formatter.Serialize(stream, obj!);
-            return stream.ToArray();
+            var json = JsonSerializer.Serialize(obj);
+            return Encoding.UTF8.GetBytes(json);
         }
 
         /// <summary>
@@ -27,9 +26,8 @@ namespace EasyTool.IOCategory
         /// </summary>
         public static T? Deserialize<T>(byte[] data)
         {
-            using var stream = new MemoryStream(data);
-            var formatter = new System.Runtime.Serialization.Formatters.Binary.BinaryFormatter();
-            return (T?)formatter.Deserialize(stream);
+            var json = Encoding.UTF8.GetString(data);
+            return JsonSerializer.Deserialize<T>(json);
         }
 
         /// <summary>
@@ -41,9 +39,8 @@ namespace EasyTool.IOCategory
             if (!string.IsNullOrEmpty(directory) && !Directory.Exists(directory))
                 Directory.CreateDirectory(directory);
 
-            using var stream = File.Create(filePath);
-            var formatter = new System.Runtime.Serialization.Formatters.Binary.BinaryFormatter();
-            formatter.Serialize(stream, obj!);
+            var json = JsonSerializer.Serialize(obj);
+            File.WriteAllText(filePath, json, Encoding.UTF8);
         }
 
         /// <summary>
@@ -54,9 +51,8 @@ namespace EasyTool.IOCategory
             if (!File.Exists(filePath))
                 throw new FileNotFoundException("文件不存在", filePath);
 
-            using var stream = File.OpenRead(filePath);
-            var formatter = new System.Runtime.Serialization.Formatters.Binary.BinaryFormatter();
-            return (T?)formatter.Deserialize(stream);
+            var json = File.ReadAllText(filePath, Encoding.UTF8);
+            return JsonSerializer.Deserialize<T>(json);
         }
 
         #endregion

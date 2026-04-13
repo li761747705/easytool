@@ -28,7 +28,7 @@ namespace EasyTool.UnitTests.BusinessCategory
         [InlineData("1234-5678-9012-3456")] // 包含横线
         [InlineData("1234 5678 9012 3456")] // 包含空格
         [InlineData("abcd123456789012")] // 包含字母
-        public void IsValidFormat_InvalidCardNumbers_ReturnsFalse(string cardNumber)
+        public void IsValidFormat_InvalidCardNumbers_ReturnsFalse(string? cardNumber)
         {
             Assert.False(BankCardUtil.IsValidFormat(cardNumber));
         }

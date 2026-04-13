@@ -115,8 +115,8 @@ namespace EasyTool.UnitTests.NPOICategory
 
             Assert.NotNull(result);
             Assert.Equal("EmptySheet", result.TableName);
-            Assert.Equal(0, result.Columns.Count);
-            Assert.Equal(0, result.Rows.Count);
+            Assert.Empty(result.Columns);
+            Assert.Empty(result.Rows);
         }
 
         [Fact]

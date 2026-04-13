@@ -313,7 +313,7 @@ namespace EasyTool.UnitTests.CollectionsCategory
         #region 线程安全测试
 
         [Fact]
-        public void ConcurrentAdd_ThreadSafe()
+        public async Task ConcurrentAdd_ThreadSafe()
         {
             var filter = BloomFilterUtil.Create<int>(10000);
             int itemCount = 1000;
@@ -333,12 +333,12 @@ namespace EasyTool.UnitTests.CollectionsCategory
                 tasks.Add(task);
             }
 
-            Task.WaitAll(tasks.ToArray());
+            await Task.WhenAll(tasks);
             Assert.Equal(itemCount * 10, filter.ItemCount);
         }
 
         [Fact]
-        public void ConcurrentContains_ThreadSafe()
+        public async Task ConcurrentContains_ThreadSafe()
         {
             var filter = BloomFilterUtil.Create<int>(10000);
 
@@ -367,7 +367,7 @@ namespace EasyTool.UnitTests.CollectionsCategory
                 tasks.Add(task);
             }
 
-            Task.WaitAll(tasks.ToArray());
+            await Task.WhenAll(tasks);
             Assert.Equal(10000, successCount); // 所有查询都应该成功
         }
 

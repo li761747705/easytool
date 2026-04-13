@@ -32,7 +32,7 @@ namespace EasyTool.CodeCategory
             des.Mode = cipher;
             des.Padding = padding;
             des.Key = keyBytes;
-            des.GenerateIV();
+            des.IV = keyBytes;
 
             ICryptoTransform cTransform = des.CreateEncryptor();
             var resultArray = cTransform.TransformFinalBlock(toEncrypt, 0, toEncrypt.Length);
@@ -59,7 +59,7 @@ namespace EasyTool.CodeCategory
             des.Mode = cipher;
             des.Padding = padding;
             des.Key = keyBytes;
-            des.GenerateIV();
+            des.IV = keyBytes;
             ICryptoTransform cTransform = des.CreateDecryptor();
             var resultArray = cTransform.TransformFinalBlock(toDecrypt, 0, toDecrypt.Length);
             return encoding.GetString(resultArray);
@@ -104,7 +104,7 @@ namespace EasyTool.CodeCategory
         /// <param name="str">待解密字符串</param>
         /// <param name="sk">秘钥</param>
         /// <param name="iv">向量Iv</param>
-        /// <param name="cipher">默认ECB</param>
+        /// <param name="cipher">默认CBC</param>
         /// <param name="padding">默认PKCS7</param>
         /// <param name="encoding">默认UTF8</param>
         /// <returns></returns>
@@ -142,7 +142,7 @@ namespace EasyTool.CodeCategory
         /// <param name="data">待加密数据</param>
         /// <param name="keyBytes">秘钥</param>
         /// <param name="ivBytes">向量Iv</param>
-        /// <param name="cipher">默认ECB</param>
+        /// <param name="cipher">默认CBC</param>
         /// <param name="padding">默认PKCS7</param>
         /// <returns></returns>
         /// <exception cref="ArgumentException"></exception>
@@ -174,7 +174,7 @@ namespace EasyTool.CodeCategory
         /// <param name="data">待解密数据</param>
         /// <param name="keyBytes">秘钥</param>
         /// <param name="ivBytes">向量Iv</param>
-        /// <param name="cipher">默认ECB</param>
+        /// <param name="cipher">默认CBC</param>
         /// <param name="padding">默认PKCS7</param>
         /// <returns></returns>
         /// <exception cref="ArgumentException"></exception>

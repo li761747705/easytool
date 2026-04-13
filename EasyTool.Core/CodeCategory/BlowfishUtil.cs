@@ -17,6 +17,7 @@ namespace EasyTool.CodeCategory
         /// <summary>
         /// 加密数据（ECB模式）
         /// </summary>
+        /// <remarks>注意：ECB 模式不安全，建议使用 CBC 模式或其他更安全的加密模式</remarks>
         /// <param name="plainText">明文</param>
         /// <param name="key">密钥（4-56字节）</param>
         /// <returns>密文</returns>
@@ -46,6 +47,7 @@ namespace EasyTool.CodeCategory
         /// <summary>
         /// 解密数据（ECB模式）
         /// </summary>
+        /// <remarks>注意：ECB 模式不安全，建议使用 CBC 模式或其他更安全的加密模式</remarks>
         /// <param name="cipherText">密文</param>
         /// <param name="key">密钥</param>
         /// <returns>明文</returns>

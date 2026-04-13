@@ -632,8 +632,8 @@ namespace EasyTool.IOCategory.Tests
         public void SanitizeFileName_RemovesInvalidChars()
         {
             var result = PathUtil.SanitizeFileName("file<name>.txt");
-            Assert.False(result.Contains("<"));
-            Assert.False(result.Contains(">"));
+            Assert.DoesNotContain("<", result);
+            Assert.DoesNotContain(">", result);
             Assert.Contains("file", result);
             Assert.Contains(".txt", result);
         }

@@ -227,9 +227,12 @@ namespace EasyTool.NetCategory
         }
 
         /// <summary>
-        /// 忽略 SSL 证书错误
+        /// 忽略 SSL 证书验证错误
         /// </summary>
-        /// <returns>HttpClientBuilder</returns>
+        /// <remarks>
+        /// 警告：此方法禁用 SSL 证书验证，仅应用于开发/测试环境！在生产环境中使用会导致中间人攻击风险。
+        /// </remarks>
+        /// <returns>当前构建器实例</returns>
         public HttpClientBuilder IgnoreSslErrors()
         {
             _handler.ServerCertificateCustomValidationCallback = (message, cert, chain, errors) => true;

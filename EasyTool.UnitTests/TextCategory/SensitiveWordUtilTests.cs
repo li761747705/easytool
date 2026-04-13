@@ -540,7 +540,7 @@ namespace EasyTool.UnitTests.TextCategory
 
         #region 清理测试
 
-        public void Dispose()
+        private void Dispose()
         {
             // 每个测试后清理，避免影响其他测试
             SensitiveWordUtil.Clear();

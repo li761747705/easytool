@@ -4,7 +4,6 @@
 		<TargetFramework>netstandard2.1</TargetFramework>
 		<Nullable>annotations</Nullable>
 		<AcceptNPOIOSMFLicense>true</AcceptNPOIOSMFLicense>
-		<LangVersion>latest</LangVersion>
 		<RootNamespace>$(MSBuildProjectName.Replace(" ", "_").Replace(".NPOI", ""))</RootNamespace>
 
 		<PackageId>Joce.EasyTool.NPOI</PackageId>
@@ -16,27 +15,7 @@
 			通过ISheet工作表对象可以转化成DataTable对象和List对象
 		</Description>
 		<PackageTags>Tool Power NPOI Excel</PackageTags>
-		<RepositoryUrl>https://github.com/li761747705/easytool</RepositoryUrl>
-		<PackageProjectUrl>https://github.com/li761747705/easytool</PackageProjectUrl>
-		<PackageReadmeFile>README.md</PackageReadmeFile>
-		<PackageLicenseFile>LICENSE</PackageLicenseFile>
-		<PackageIcon>logo.png</PackageIcon>
 	</PropertyGroup>
-
-	<ItemGroup>
-		<None Include="..\LICENSE">
-			<Pack>True</Pack>
-			<PackagePath>\</PackagePath>
-		</None>
-		<None Include="..\README.md">
-			<Pack>True</Pack>
-			<PackagePath>\</PackagePath>
-		</None>
-		<None Include="..\logo.png">
-			<Pack>True</Pack>
-			<PackagePath>\</PackagePath>
-		</None>
-	</ItemGroup>
 
 	<ItemGroup>
 		<PackageReference Include="NPOI" />

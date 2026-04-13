@@ -1,4 +1,5 @@
 using System;
+using System.Security.Cryptography;
 using System.Text;
 
 namespace EasyTool.CodeCategory
@@ -247,7 +248,7 @@ namespace EasyTool.CodeCategory
         public static byte[] GenerateKey()
         {
             var key = new byte[16];
-            new Random().NextBytes(key);
+            RandomNumberGenerator.Fill(key);
             return key;
         }
 

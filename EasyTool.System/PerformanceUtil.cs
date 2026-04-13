@@ -41,10 +41,9 @@ namespace EasyTool.System
                     NetworkReceivedCounter = new PerformanceCounter("Network Interface", "Bytes Received/sec", networkInstance);
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 // 性能计数器可能在某些环境不可用，静默失败
-                // 忽略异常：{ex.Message}
             }
         }
 
@@ -56,9 +55,9 @@ namespace EasyTool.System
                 var instances = category.GetInstanceNames();
                 return instances.Length > 0 ? instances[0] : null;
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                // 忽略获取磁盘实例失败：{ex.Message}
+                // 忽略获取磁盘实例失败
                 return null;
             }
         }
@@ -71,9 +70,9 @@ namespace EasyTool.System
                 var instances = category.GetInstanceNames();
                 return instances.Length > 0 ? instances[0] : null;
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                // 忽略获取网络接口实例失败：{ex.Message}
+                // 忽略获取网络接口实例失败
                 return null;
             }
         }
@@ -89,9 +88,9 @@ namespace EasyTool.System
                 Thread.Sleep(100);
                 return CpuCounter?.NextValue() ?? 0;
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                // 忽略获取CPU使用率失败：{ex.Message}
+                // 忽略获取CPU使用率失败
                 return 0;
             }
         }
@@ -105,9 +104,9 @@ namespace EasyTool.System
             {
                 return MemoryCounter?.NextValue() ?? 0;
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                // 忽略获取可用内存失败：{ex.Message}
+                // 忽略获取可用内存失败
                 return 0;
             }
         }

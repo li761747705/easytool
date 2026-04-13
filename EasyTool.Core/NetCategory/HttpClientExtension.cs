@@ -19,13 +19,13 @@ namespace EasyTool.NetCategory
         /// <summary>
         /// Post请求，并将返回Json结果反序列化对象
         /// </summary>
-        /// <typeparam name="TRsp"></typeparam>
+        /// <typeparam name="TRsp">响应类型</typeparam>
         /// <param name="client">HttpClient对象</param>
         /// <param name="requestUri">请求地址</param>
         /// <param name="value">请求内容</param>
         /// <param name="options">请求参数</param>
         /// <param name="cancellationToken">取消令牌</param>
-        /// <returns></returns>
+        /// <returns>反序列化后的响应对象</returns>
         public static async Task<TRsp?> PostFromJsonAsync<TRsp>(this HttpClient client, string requestUri, object value, JsonSerializerOptions? options = null, CancellationToken cancellationToken = default)
         {
             var httpResponse = await client.PostAsJsonAsync(requestUri, value, options, cancellationToken).ConfigureAwait(false);

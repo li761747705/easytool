@@ -164,8 +164,9 @@ namespace EasyTool.DatabaseCategory
                 connection.Open();
                 return new PooledConnection(connection);
             }
-            catch
+            catch (Exception ex)
             {
+                System.Diagnostics.Debug.WriteLine($"ConnectionPool: 创建连接失败 - {ex.Message}");
                 return null;
             }
         }

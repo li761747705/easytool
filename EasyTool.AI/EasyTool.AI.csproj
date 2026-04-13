@@ -2,7 +2,6 @@
 
 	<PropertyGroup>
 		<TargetFramework>netstandard2.1</TargetFramework>
-		<LangVersion>latest</LangVersion>
 		<Nullable>annotations</Nullable>
 		<RootNamespace>$(MSBuildProjectName.Replace(" ", "_").Replace(".Core", ""))</RootNamespace>
 
@@ -12,27 +11,7 @@
 			EasyTool AI 扩展 - 向量相似度、Prompt模板、Token计数、文本摘要等AI辅助工具
 		</Description>
 		<PackageTags>Tool AI OpenAI Vector Prompt NLP</PackageTags>
-		<RepositoryUrl>https://github.com/li761747705/easytool</RepositoryUrl>
-		<PackageProjectUrl>https://github.com/li761747705/easytool</PackageProjectUrl>
-		<PackageReadmeFile>README.md</PackageReadmeFile>
-		<PackageLicenseFile>LICENSE</PackageLicenseFile>
-		<PackageIcon>logo.png</PackageIcon>
 	</PropertyGroup>
-
-	<ItemGroup>
-		<None Include="..\LICENSE">
-			<Pack>True</Pack>
-			<PackagePath>\</PackagePath>
-		</None>
-		<None Include="..\README.md">
-			<Pack>True</Pack>
-			<PackagePath>\</PackagePath>
-		</None>
-		<None Include="..\logo.png">
-			<Pack>True</Pack>
-			<PackagePath>\</PackagePath>
-		</None>
-	</ItemGroup>
 
 	<!-- 可选 OpenAI SDK 依赖，用户按需引入 -->
 	<ItemGroup>

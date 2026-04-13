@@ -35,15 +35,13 @@ public static class NPOIUtil
     /// <summary>
     /// 从流读取工作簿，自动判断类型或者显示指定类型
     /// </summary>
-    /// <param name="stream"></param>
-    /// <param name="fileExtension">
-    /// null or 缺省:适用于不明确的文件类型
-    /// xls:适用于.xls文件
-    /// xlsx:适用于.xlsx文件
+    /// <param name="stream">文件流</param>
+    /// <param name="excelType">
+    /// XLS:适用于.xls文件
+    /// XLSX:适用于.xlsx文件
     /// </param>
-    /// <returns></returns>
-    /// <exception cref="Exception"></exception> 
-    
+    /// <returns>工作簿对象</returns>
+    /// <exception cref="Exception"></exception>
     public static IWorkbook OpenWorkbookFromStream(Stream stream, ExcelWorkbookType excelType =ExcelWorkbookType.XLSX)
     {
         if (stream == null)
@@ -109,9 +107,9 @@ public static class NPOIUtil
     /// 适用单表，把IWorkbook类型的对象转换成List
     /// </summary>
     /// <typeparam name="T">目标泛型</typeparam>
-    /// <param name="wookbook"></param>
+    /// <param name="sheet">工作表对象</param>
     /// <example> IWorkbook workbook;workbook.GetSheetAt(0).ToList&lt;T&gt;();</example>
-    /// <returns></returns>
+    /// <returns>实体列表</returns>
     public static List<T> ConvertToList<T>(this ISheet sheet) where T : new()
     {
         List<T> list = new();
@@ -223,12 +221,13 @@ public static class NPOIUtil
     /// <summary>
     /// 导出到Excel
     /// </summary>
-    /// <typeparam name="T"></typeparam>
-    /// <param name="dataSource">IEnumerable&lt;T&gt;</param>
+    /// <typeparam name="T">数据类型</typeparam>
+    /// <param name="dataSource">数据源集合</param>
     /// <param name="path">文件夹路径</param>
+    /// <param name="message">输出消息</param>
     /// <param name="workbookType">工作簿类型</param>
     /// <param name="filename">文件名称</param>
-
+    /// <returns>是否导出成功</returns>
     public static bool ExportToExcel<T>(IEnumerable<T> dataSource,string path, out string message, ExcelWorkbookType workbookType =ExcelWorkbookType.XLSX,string? filename=null)
     {
         bool result = true;
@@ -279,8 +278,10 @@ public static class NPOIUtil
     /// </summary>
     /// <param name="dataTable">数据源</param>
     /// <param name="path">保存路径</param>
+    /// <param name="message">输出消息</param>
     /// <param name="workbookType">工作簿类型</param>
     /// <param name="filename">文件名</param>
+    /// <returns>是否导出成功</returns>
     public static bool ExportToExcel(this DataTable dataTable, string path, out string message, ExcelWorkbookType workbookType = ExcelWorkbookType.XLSX, string? filename = null)
     {
         bool result = true;

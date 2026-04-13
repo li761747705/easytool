@@ -31,7 +31,7 @@ namespace EasyTool.UnitTests.BusinessCategory
         [InlineData("1380013800a")] // 包含字母
         [InlineData("138-0013-8000")] // 包含横线
         [InlineData("138 0013 8000")] // 包含空格
-        public void IsValid_InvalidPhoneNumbers_ReturnsFalse(string phoneNumber)
+        public void IsValid_InvalidPhoneNumbers_ReturnsFalse(string? phoneNumber)
         {
             Assert.False(PhoneNumberUtil.IsValid(phoneNumber));
         }
@@ -54,7 +54,7 @@ namespace EasyTool.UnitTests.BusinessCategory
         [InlineData("")]
         [InlineData("12345678901")]
         [InlineData("12800138000")]
-        public void Normalize_InvalidPhoneNumbers_ReturnsNull(string phoneNumber)
+        public void Normalize_InvalidPhoneNumbers_ReturnsNull(string? phoneNumber)
         {
             Assert.Null(PhoneNumberUtil.Normalize(phoneNumber));
         }

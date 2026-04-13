@@ -241,13 +241,13 @@ namespace EasyTool.ConvertCategory
         /// 转换为16进制
         /// </summary>
         /// <remarks>
-        /// 已过时：请使用 <see cref="ByteExtension.ToHex(byte[], bool)"/> 替代
-        /// 此方法与 ByteExtension.ToHex 存在命名冲突，已标记为过时
+        /// 已过时：请使用 <see cref="ConvertUtil.BytesToHex(byte[], bool)"/> 替代
+        /// 此方法与 ConvertUtil.BytesToHex 存在命名冲突，已标记为过时
         /// </remarks>
         /// <param name="bytes"></param>
         /// <param name="lowerCase">是否小写</param>
         /// <returns></returns>
-        [Obsolete("请使用 ByteExtension.ToHex(byte[], bool) 替代")]
+        [Obsolete("请使用 ConvertUtil.BytesToHex(byte[], bool) 替代")]
         public static string ToHexLegacy(this byte[] bytes, bool lowerCase = true)
         {
             if (bytes == null)

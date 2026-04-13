@@ -331,9 +331,10 @@ namespace EasyTool.IdentifierCategory
                     }
                 }
             }
-            catch
+            catch (Exception ex)
             {
-                // 忽略异常，使用随机值
+                // 获取 MAC 地址失败，使用随机值作为后备方案
+                System.Diagnostics.Debug.WriteLine($"ObjectIdUtil: 获取 MAC 地址失败 - {ex.Message}");
             }
 
             // 使用机器名哈希
