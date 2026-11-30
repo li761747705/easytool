@@ -129,13 +129,16 @@ namespace EasyTool.IdentifierCategory
             return Convert.ToBase64String(objectId);
         }
 
-        private static readonly long epochTicks = new DateTime(2020, 1, 1, 0, 0, 0, DateTimeKind.Utc).Ticks;
+        private static readonly long twepoch = 1577808000000L; // 2020-01-01 00:00:00 UTC in milliseconds
         private static readonly long workerIdBits = 5L;
         private static readonly long datacenterIdBits = 5L;
         private static readonly long sequenceBits = 12L;
         private static readonly long maxWorkerId = -1L ^ (-1L << (int)workerIdBits);
         private static readonly long maxDatacenterId = -1L ^ (-1L << (int)datacenterIdBits);
         private static readonly long sequenceMask = -1L ^ (-1L << (int)sequenceBits);
+        private static readonly long timestampLeftShift = (int)(sequenceBits + workerIdBits + datacenterIdBits);
+        private static readonly long datacenterIdShift = (int)(sequenceBits + workerIdBits);
+        private static readonly long workerIdShift = (int)sequenceBits;
 
         private static long lastTimestamp = -1L;
         private static long sequence = 0L;
@@ -154,7 +157,7 @@ namespace EasyTool.IdentifierCategory
         {
             lock (lockObj)
             {
-                long timestamp = DateTime.UtcNow.Ticks - epochTicks;
+                long timestamp = (DateTime.UtcNow.Ticks / TimeSpan.TicksPerMillisecond);
 
                 if (timestamp < lastTimestamp)
                 {
@@ -177,20 +180,20 @@ namespace EasyTool.IdentifierCategory
 
                 lastTimestamp = timestamp;
 
-                return (timestamp << (int)(workerIdBits + sequenceBits)) |
-                       (datacenterId << (int)sequenceBits) |
-                       (workerId << (int)sequenceBits) |
+                return ((timestamp - twepoch) << (int)timestampLeftShift) |
+                       (datacenterId << (int)datacenterIdShift) |
+                       (workerId << (int)workerIdShift) |
                        sequence;
             }
         }
 
         private static long NextMillis(long lastTimestamp)
         {
-            long timestamp = DateTime.UtcNow.Ticks - epochTicks;
+            long timestamp = (DateTime.UtcNow.Ticks / TimeSpan.TicksPerMillisecond);
 
             while (timestamp <= lastTimestamp)
             {
-                timestamp = DateTime.UtcNow.Ticks - epochTicks;
+                timestamp = (DateTime.UtcNow.Ticks / TimeSpan.TicksPerMillisecond);
             }
 
             return timestamp;
